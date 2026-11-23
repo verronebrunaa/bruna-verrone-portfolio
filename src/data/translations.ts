@@ -178,7 +178,7 @@ export const aboutTranslations = {
   pt: {
     title: "Sobre Mim",
     description: ["Fiz transição de carreira aos 21 anos após me formar em Comércio Exterior. Atualmente, curso Engenharia da Computação na Facens. No trabalho procuro ser dedicada e comprometida, amo fuçar e aprender coisas novas, acredito que isso influenciou muito a me tornar uma desenvolvedora.",
-      " Para além do trabalho, me considero uma pessoa muito curiosa, sou mãe de dois pets lindos, amo ler, compartilhar experiências, viajar, explorar novas culturas e me conectar com pessoas. Ir a shows e ouvir música são meus combustíveis para o dia a dia. As vezes faço freelas para o "],
+      " Para além do trabalho, me considero uma pessoa muito curiosa, sou mãe de quatro pets lindos, amo ler, compartilhar experiências, viajar, explorar novas culturas e me conectar com pessoas. Ir a shows e ouvir música são meus combustíveis para o dia a dia. As vezes faço freelas para o "],
     freelanceLink: {
       url: "https://www.instagram.com/vivendodeshows/",
       text: "@vivendodeshows",
@@ -200,13 +200,13 @@ export const aboutTranslations = {
   },
   en: {
     title: "About Me",
-    description: "I am a curious person, mother of two lovely pets, I love reading, learning new things, and sharing experiences. At work, I strive to be dedicated and committed; I love to explore and learn. Beyond work, I enjoy traveling, exploring new cultures, and connecting with people. Going to concerts and listening to music are my fuels for daily life. Sometimes I do freelance work for ",
+    description: "I am a curious person, mother of four lovely pets, I love reading, learning new things, and sharing experiences. At work, I strive to be dedicated and committed; I love to explore and learn. Beyond work, I enjoy traveling, exploring new cultures, and connecting with people. Going to concerts and listening to music are my fuels for daily life. Sometimes I do freelance work for ",
     freelanceLink: {
       url: "https://www.instagram.com/vivendodeshows/",
       text: "@vivendodeshows",
     },
     images: [
-      { src: "/assets/pictures/about/GDG-Sorocaba.jpg", alt: "Foto no evento GDG Sorocaba em 2025" },
+      { src: "/assets/pictures/about/GDG-Sorocaba.jpg", alt: "Photo at the GDG Sorocaba event in 2025" },
       { src: "/assets/pictures/about/exposição.jpg", alt: "Photo of an art installation" },
       { src: "/assets/pictures/about/websummit - devs.JPEG", alt: "Photo of Happy Hour with Devs in RJ" },
       { src: "/assets/pictures/about/Turquia - 2023.jpg", alt: "Trip to Turkey in 2023" },
@@ -424,16 +424,29 @@ export const projectTranslations = {
       images: ["/assets/pictures/Projects/JujuProcurandoCores-Home.png", "/assets/pictures/Projects/JujuProcurandoCores-Cursos.png"],
       tags: ["Front-End", "Landing Page", "Svelte", "CMS", "Criatividade", "Design"],
     },
-    /*{
+    {
       id: 17,
       slug: "sandgen-figure",
       title: "Figure - Sandwich Generation",
-      description: "Projeto desevolvido dentro da Odd Data & Design Studio, com o objetivo de criar uma landing page para a empresa Figure em Julho de 2026. O projeto é uma Dataviz com objetivo de apresentar a realidade da Sandwich Generation.",
-      liveLink: "https://www.figure.com/sandwich-generation/", Todo: atualizar quando o projeto estiver no ar
+      description: "Projeto desenvolvido dentro da Odd Data & Design Studio, com o objetivo de criar uma landing page para a empresa Figure. O projeto é uma Dataviz com objetivo de apresentar a realidade financeira da Sandwich Generation.",
+      liveLink: "https://www.figure.com/financial-reality-of-sandwich-generation-borrowers/",
       category: "professional",
-      //images: ["/assets/pictures/Projects/SandGen-Figure.png"],
-      tags: ["Front-End", "Landing Page", "Dataviz", "GSAP"],
-    },*/
+      images: [
+        "/assets/pictures/Projects/SandGen-Figure-Dependable.png",
+        "/assets/pictures/Projects/SandGen-Figure-Mortgage.png",
+        "/assets/pictures/Projects/SandGen-Figure-Dominoes.png",
+      ],
+      tags: ["Front-End", "Landing Page", "Dataviz", "Data Visualization", "GSAP"],
+      caseStudy: {
+        role: "Fui a desenvolvedora responsável por todo o projeto: implementei o site inteiro a partir do Figma criado pela equipe da Odd Data & Design Studio e entreguei o resultado para a equipe técnica da Figure publicar.",
+        highlights: [
+          "Desenvolvi 100% da interface a partir do design no Figma, do zero até a entrega final.",
+          "Criei a animação do dominó caindo com GSAP, sincronizada ao scroll da página para reforçar a narrativa de dados.",
+          "Organizei a entrega técnica do projeto para a equipe da Figure integrar e publicar no site oficial.",
+        ],
+        outcome: "Projeto publicado no site oficial da Figure.",
+      },
+    },
   ],
   en: [
     {
@@ -635,16 +648,29 @@ export const projectTranslations = {
       images: ["/assets/pictures/Projects/JujuProcurandoCores-Home.png", "/assets/pictures/Projects/JujuProcurandoCores-Cursos.png"],
       tags: ["Front-End", "Landing Page", "Svelte", "CMS", "Creativity", "Design"],
     },
-    /*{
+    {
       id: 17,
       slug: "sandgen-figure",
       title: "Figure - Sandwich Generation",
-      description: "Project developed within Odd Data & Design Studio, aiming to create a landing page for the company Figure in July 2026. The project is a Dataviz with the goal of presenting the reality of the Sandwich Generation.",
-      liveLink: "https://www.figure.com/sandwich-generation/", //Todo: atualizar quando o projeto estiver no ar
+      description: "Project developed within Odd Data & Design Studio, aiming to create a landing page for the company Figure. The project is a Dataviz with the goal of presenting the financial reality of the Sandwich Generation.",
+      liveLink: "https://www.figure.com/financial-reality-of-sandwich-generation-borrowers/",
       category: "professional",
-      //images: ["/assets/pictures/Projects/SandGen-Figure.png"],
-    tags: ["Front-End", "Landing Page", "Dataviz", "Data Visualization", "GSAP"],
-    },*/
+      images: [
+        "/assets/pictures/Projects/SandGen-Figure-Dependable.png",
+        "/assets/pictures/Projects/SandGen-Figure-Mortgage.png",
+        "/assets/pictures/Projects/SandGen-Figure-Dominoes.png",
+      ],
+      tags: ["Front-End", "Landing Page", "Dataviz", "Data Visualization", "GSAP"],
+      caseStudy: {
+        role: "I was the developer responsible for the entire project: I built the whole site from the Figma design created by the Odd Data & Design Studio team and delivered the final result to Figure's technical team for publishing.",
+        highlights: [
+          "Built 100% of the interface from the Figma design, from scratch to final delivery.",
+          "Created the falling-domino animation with GSAP, synced to the page scroll to reinforce the data storytelling.",
+          "Organized the technical handoff so Figure's team could integrate and publish it on their official site.",
+        ],
+        outcome: "Project published on Figure's official website.",
+      },
+    },
   ],
 } as const;
 
@@ -684,6 +710,16 @@ export const generalTranslations = {
     'projects.filter.odd': 'Odd Data & Design Studio',
     'projects.oddBadge': 'Desenvolvido na',
     'projects.noProjects': 'Nenhum projeto encontrado para esta categoria.',
+    'projects.back': 'Todos os projetos',
+    'projects.next': 'Próximo projeto',
+    'project.role': 'Meu papel',
+    'project.highlights': 'Destaques',
+    'project.outcome': 'Resultado',
+    'hero.lead': 'Desenvolvedora front-end. Construo interfaces que reagem ao scroll e transformam dados em histórias navegáveis.',
+    'hero.cta.projects': 'Ver projetos',
+    'home.projects.title': 'Projetos',
+    'home.projects.view': 'Ver projeto',
+    'footer.cta': 'Vamos conversar?',
     'news.title': 'Notícias e Publicações',
     'courses.title': 'Cursos e Certificações',
     'courses.certificate': 'Veja o certificado',
@@ -734,6 +770,16 @@ export const generalTranslations = {
     'projects.filter.odd': 'Odd Studio',
     'projects.oddBadge': 'Developed at',
     'projects.noProjects': 'No projects found for this category.',
+    'projects.back': 'All projects',
+    'projects.next': 'Next project',
+    'project.role': 'My role',
+    'project.highlights': 'Highlights',
+    'project.outcome': 'Outcome',
+    'hero.lead': 'Front-end developer. I build interfaces that respond to scroll and turn data into stories you can move through.',
+    'hero.cta.projects': 'See projects',
+    'home.projects.title': 'Projects',
+    'home.projects.view': 'View project',
+    'footer.cta': "Let's talk",
     'news.title': 'News and Publications',
     'courses.title': 'Courses and Certifications',
     'courses.certificate': 'View Certificate',
