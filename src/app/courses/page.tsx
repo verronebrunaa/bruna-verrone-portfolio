@@ -4,14 +4,12 @@ import Course from "@/components/sections/Courses";
 
 export default function CoursesPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Header />
-
-      <main className="flex-grow">
+      <main>
         <Course />
       </main>
-
       <Footer />
-    </div>
+    </>
   );
 }

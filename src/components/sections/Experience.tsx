@@ -1,12 +1,12 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { GrCaretNext, GrCaretPrevious } from "react-icons/gr";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { experienceTranslations, projectTranslations } from "@/data/translations";
+import {
+  experienceTranslations,
+  projectTranslations,
+} from "@/data/translations";
 
 interface ExperienceImage {
   src: string;
@@ -29,137 +29,71 @@ export default function Experience() {
     language
   ] as unknown as Experience[];
   const projects = projectTranslations[language];
-  const [currentSlides, setCurrentSlides] = useState(experiences.map(() => 0));
-
-  const nextSlide = (index: number) => {
-    setCurrentSlides((prev) => {
-      const newSlides = [...prev];
-      newSlides[index] =
-        newSlides[index] === (experiences[index].images?.length ?? 0) - 1
-          ? 0
-          : newSlides[index] + 1;
-      return newSlides;
-    });
-  };
-
-  const prevSlide = (index: number) => {
-    setCurrentSlides((prev) => {
-      const newSlides = [...prev];
-      newSlides[index] =
-        newSlides[index] === 0
-          ? (experiences[index].images?.length ?? 0) - 1
-          : newSlides[index] - 1;
-      return newSlides;
-    });
-  };
 
   return (
-    <section className="experience-section">
-      <div className="experience-container">
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-        >
-          <h2 className="section-title">{t("experience.title")}</h2>
+    <section className="home-section">
+      <div className="home-section__inner">
+        <h1 className="home-heading">{t("experience.title")}</h1>
 
-          {experiences.map((exp, index) => (
-            <div key={index} className="experience-card">
-              <div className="experience-card-header">
-                <h3>{exp.company}</h3>
-                <p className="data">{exp.period}</p>
-                <p className="type">{exp.type}</p>
-              </div>
-              <p className="company">{exp.position}</p>
+        <ol className="jobs">
+          {experiences.map((exp) => {
+            const isCurrent = /atual|present/i.test(exp.period);
+            const linked = (exp.projectSlugs ?? []).flatMap((slug) => {
+              const project = projects.find((p) => p.slug === slug);
+              return project ? [{ slug, title: project.title }] : [];
+            });
 
-              <div className="experience-content-wrapper">
-                <motion.div
-                  className="text-content"
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.2 }}
-                >
-                  <p className="description">{exp.description}</p>
+            return (
+              <li
+                key={`${exp.company}-${exp.period}`}
+                className={`job${isCurrent ? " job--current" : ""}`}
+              >
+                <div className="job__when">
+                  <p className="job__period">{exp.period}</p>
+                  <p className="job__type">{exp.type}</p>
+                </div>
 
-                  {exp.projectSlugs && exp.projectSlugs.length > 0 && (
-                    <div className="experience-projects">
-                      <span className="experience-projects-label">
-                        {t("experience.projects")}
-                      </span>
-                      <div className="experience-projects-badges">
-                        {exp.projectSlugs.map((slug) => {
-                          const project = projects.find(
-                            (p) => p.slug === slug
-                          );
-                          if (!project) return null;
-                          return (
-                            <Link
-                              key={slug}
-                              href={`/projects/${slug}`}
-                              className="experience-project-badge"
-                            >
+                <div className="job__what">
+                  <h2 className="job__company">{exp.company}</h2>
+                  <p className="job__position">{exp.position}</p>
+                  <p className="job__desc">{exp.description}</p>
+
+                  {linked.length > 0 && (
+                    <div className="job__projects">
+                      <h3>{t("experience.projects")}</h3>
+                      <ul>
+                        {linked.map((project) => (
+                          <li key={project.slug}>
+                            <Link href={`/projects/${project.slug}`}>
                               {project.title}
-                              <span className="experience-project-badge-arrow">
-                                →
-                              </span>
                             </Link>
-                          );
-                        })}
-                      </div>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                   )}
-                </motion.div>
 
-                {exp.images && exp.images.length > 0 && (
-                  <div className="carousel-wrapper">
-                    <div className="carousel-container">
-                      <div
-                        className="carousel-slide"
-                        style={{
-                          transform: `translateX(-${
-                            currentSlides[index] * 100
-                          }%)`,
-                        }}
-                      >
-                        {exp.images.map(
-                          (img: ExperienceImage, imgIndex: number) => (
-                            <Image
-                              key={imgIndex}
-                              src={img.src}
-                              alt={img.alt}
-                              width={400}
-                              height={250}
-                              className="carousel-image"
-                            />
-                          )
-                        )}
-                      </div>
-
-                      {exp.images.length > 1 && (
-                        <>
-                          <button
-                            className="carousel-btn prev"
-                            onClick={() => prevSlide(index)}
-                          >
-                            <GrCaretPrevious />
-                          </button>
-                          <button
-                            className="carousel-btn next"
-                            onClick={() => nextSlide(index)}
-                          >
-                            <GrCaretNext />
-                          </button>
-                        </>
-                      )}
+                  {exp.images && exp.images.length > 0 && (
+                    <div className="job__photos" tabIndex={0}>
+                      {exp.images.map((image) => (
+                        <figure key={image.src} className="job__photo">
+                          <Image
+                            src={image.src}
+                            alt=""
+                            width={0}
+                            height={0}
+                            sizes="(max-width: 700px) 70vw, 360px"
+                          />
+                          <figcaption>{image.alt}</figcaption>
+                        </figure>
+                      ))}
                     </div>
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </motion.div>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </section>
   );

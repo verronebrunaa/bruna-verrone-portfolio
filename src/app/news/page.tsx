@@ -4,14 +4,12 @@ import News from "@/components/sections/News";
 
 export default function NewsPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Header />
-
-      <main className="flex-grow">
+      <main>
         <News />
       </main>
-
       <Footer />
-    </div>
+    </>
   );
 }

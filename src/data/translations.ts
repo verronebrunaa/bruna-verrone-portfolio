@@ -8,7 +8,7 @@ export const experienceTranslations = {
       type: "PJ - Remoto",
       description:
         "Atuo como desenvolvedora Full Stack na Odd Data & Design Studio, desenvolvendo aplicações web e desenvolvimento de software.",
-      projectSlugs: ["odd-data-website", "sandgen-figure"],
+      projectSlugs: ["odd-novo-website", "odd-data-website", "sandgen-figure"],
     },
     {
       company: "Liv Energy | Wattsfy | Sunrent",
@@ -94,7 +94,7 @@ export const experienceTranslations = {
       type: "Contract - Remote",
       description:
         "I work as a Full Stack developer at Odd Data & Design Studio, developing web applications and software solutions.",
-      projectSlugs: ["odd-data-website", "sandgen-figure"],
+      projectSlugs: ["odd-novo-website", "odd-data-website", "sandgen-figure"],
     },
     {
       company: "Liv Energy | Wattsfy | Sunrent",
@@ -447,6 +447,15 @@ export const projectTranslations = {
         outcome: "Projeto publicado no site oficial da Figure.",
       },
     },
+    {
+      id: 18,
+      slug: "odd-novo-website",
+      title: "Odd Data & Design Studio - Novo Website",
+      description: "Novo site da Odd Data & Design Studio, construído em torno da proposta \"Put your data to work\": dados, design e IA aplicados ao negócio do cliente. O site reúne os clientes atendidos, as formas de contratar, os cases, um briefing de projeto e a apresentação de quem está por trás do estúdio, em português e inglês.",
+      category: "professional",
+      images: ["/assets/pictures/Projects/Odd-NewWebsite-Home.webp"],
+      tags: ["Front-End", "Landing Page", "Bilíngue"],
+    },
   ],
   en: [
     {
@@ -671,6 +680,15 @@ export const projectTranslations = {
         outcome: "Project published on Figure's official website.",
       },
     },
+    {
+      id: 18,
+      slug: "odd-novo-website",
+      title: "Odd Data & Design Studio - New Website",
+      description: "New website for Odd Data & Design Studio, built around the \"Put your data to work\" proposal: data, design and AI applied to the client's business. The site brings together the clients served, the ways to hire, the cases, a project brief and an introduction to the person behind the studio, in Portuguese and English.",
+      category: "professional",
+      images: ["/assets/pictures/Projects/Odd-NewWebsite-Home.webp"],
+      tags: ["Front-End", "Landing Page", "Bilingual"],
+    },
   ],
 } as const;
 
@@ -712,6 +730,7 @@ export const generalTranslations = {
     'projects.noProjects': 'Nenhum projeto encontrado para esta categoria.',
     'projects.back': 'Todos os projetos',
     'projects.next': 'Próximo projeto',
+    'projects.previous': 'Projeto anterior',
     'project.role': 'Meu papel',
     'project.highlights': 'Destaques',
     'project.outcome': 'Resultado',
@@ -772,6 +791,7 @@ export const generalTranslations = {
     'projects.noProjects': 'No projects found for this category.',
     'projects.back': 'All projects',
     'projects.next': 'Next project',
+    'projects.previous': 'Previous project',
     'project.role': 'My role',
     'project.highlights': 'Highlights',
     'project.outcome': 'Outcome',

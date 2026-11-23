@@ -4,14 +4,12 @@ import Experience from '@/components/sections/Experience'
 
 export default function ExperiencePage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Header />
-      
-      <main className="flex-grow">
+      <main>
         <Experience />
       </main>
-      
       <Footer />
-    </div>
+    </>
   )
 }

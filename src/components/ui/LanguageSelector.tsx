@@ -1,61 +1,28 @@
 "use client";
 
 import { useLanguage } from "@/contexts/LanguageContext";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+
+const languages = [
+  { code: "pt", label: "PT", name: "Português" },
+  { code: "en", label: "EN", name: "English" },
+] as const;
 
 export default function LanguageSelector() {
   const { language, setLanguage } = useLanguage();
-  const [isOpen, setIsOpen] = useState(false);
-
-  const languages = [
-    { code: "pt", name: "Português" },
-    { code: "en", name: "English" },
-  ];
 
   return (
-    <div className="language-selector">
-      <button
-        onClick={() => setIsOpen(!isOpen)}
-        className="language-selector-button"
-        aria-label="Selecionar idioma"
-      >
-        <span className="language-code">{language.toUpperCase()}</span>
-        <motion.span
-          animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.2 }}
-          className="arrow"
+    <div className="lang-toggle" role="group" aria-label="Idioma / Language">
+      {languages.map((lang) => (
+        <button
+          key={lang.code}
+          type="button"
+          onClick={() => setLanguage(lang.code)}
+          aria-pressed={language === lang.code}
+          aria-label={lang.name}
         >
-          ▼
-        </motion.span>
-      </button>
-
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-            className="language-dropdown"
-          >
-            {languages.map((lang) => (
-              <button
-                key={lang.code}
-                onClick={() => {
-                  setLanguage(lang.code as "pt" | "en");
-                  setIsOpen(false);
-                }}
-                className={`language-option ${
-                  language === lang.code ? "active" : ""
-                }`}
-              >
-                <span className="language-name">{lang.name}</span>
-              </button>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+          {lang.label}
+        </button>
+      ))}
     </div>
   );
 }

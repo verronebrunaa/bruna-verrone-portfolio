@@ -1,5 +1,11 @@
 export type ProjectCategory = 'personal' | 'academic' | 'professional';
 
+export interface ProjectCaseStudy {
+  role: string;
+  highlights: string[];
+  outcome?: string;
+}
+
 export interface Project {
   id: number;
   slug: string;
@@ -11,4 +17,5 @@ export interface Project {
   images?: Array<string | { src: string; alt?: string }>;
   tags?: string[];
   category: ProjectCategory;
+  caseStudy?: ProjectCaseStudy;
 }

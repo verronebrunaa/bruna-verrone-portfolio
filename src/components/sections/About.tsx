@@ -1,155 +1,65 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { GrCaretNext, GrCaretPrevious } from "react-icons/gr";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { aboutTranslations } from "@/data/translations";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function About() {
-  const [currentSlide, setCurrentSlide] = useState(0);
   const { t, language } = useLanguage();
-  const aboutContent = aboutTranslations[language];
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const nextSlide = () => {
-    setCurrentSlide(
-      currentSlide === aboutContent.images.length - 1 ? 0 : currentSlide + 1
-    );
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide(
-      currentSlide === 0 ? aboutContent.images.length - 1 : currentSlide - 1
-    );
-  };
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        ".about-title",
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 75%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".about-carousel-wrapper",
-        { x: -70, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 70%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      gsap.fromTo(
-        ".about-description",
-        { x: 70, opacity: 0 },
-        {
-          x: 0,
-          opacity: 1,
-          duration: 0.9,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top 70%",
-            toggleActions: "play none none reverse",
-          },
-        }
-      );
-
-      // Parallax sutil na foto enquanto a seção atravessa a tela
-      gsap.fromTo(
-        ".about-carousel-container",
-        { y: 40 },
-        {
-          y: -40,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [language]);
+  const about = aboutTranslations[language];
+  const paragraphs: string[] = [about.description]
+    .flat()
+    .map((paragraph) => paragraph.trim());
+  const lastIndex = paragraphs.length - 1;
 
   return (
-    <section className="about" ref={sectionRef}>
-      <div className="container">
-        <h2 className="about-title">{t("about.title")}</h2>
+    <section id="sobre" className="home-section about-home">
+      <div className="home-section__inner">
+        <h2 className="home-heading">{t("about.title")}</h2>
 
-        <div className="about-content-wrapper">
-          {aboutContent.images && aboutContent.images.length > 0 && (
-            <div className="about-carousel-wrapper">
-              <div className="about-carousel-container">
-                <div
-                  className="about-carousel-slide"
-                  style={{ transform: `translateX(-${currentSlide * 100}%)` }}
-                >
-                  {aboutContent.images.map((img) => (
-                    <Image
-                      key={img.src}
-                      src={img.src}
-                      alt={img.alt}
-                      width={500}
-                      height={500}
-                      className="about-carousel-image"
-                    />
-                  ))}
-                </div>
-
-                {aboutContent.images.length > 1 && (
-                  <>
-                    <button className="carousel-btn prev" onClick={prevSlide}>
-                      <GrCaretPrevious />
-                    </button>
-                    <button className="carousel-btn next" onClick={nextSlide}>
-                      <GrCaretNext />
-                    </button>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-
-          <p className="about-description">
-            {aboutContent.description}
-            <a
-              href={aboutContent.freelanceLink.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="freelance-link"
+        <div className="about-home__body">
+          {paragraphs.map((paragraph, index) => (
+            <p
+              key={paragraph}
+              className={index === 0 ? "about-home__lead" : undefined}
             >
-              {aboutContent.freelanceLink.text}
-            </a>
-            .
-          </p>
+              {paragraph}
+              {index === lastIndex && (
+                <>
+                  {" "}
+                  <a
+                    href={about.freelanceLink.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {about.freelanceLink.text}
+                  </a>
+                  .
+                </>
+              )}
+            </p>
+          ))}
         </div>
+      </div>
+
+      <div
+        className="strip"
+        role="region"
+        aria-label={language === "pt" ? "Fotos" : "Photos"}
+        tabIndex={0}
+      >
+        {about.images.map((image) => (
+          <figure key={image.src} className="strip__item">
+            <Image
+              src={image.src}
+              alt=""
+              width={0}
+              height={0}
+              sizes="(max-width: 700px) 80vw, 480px"
+            />
+            <figcaption>{image.alt}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );

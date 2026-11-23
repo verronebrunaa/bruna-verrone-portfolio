@@ -1,160 +1,98 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { FaWhatsapp } from "react-icons/fa";
-import TechStack from "./TechStack";
 import Image from "next/image";
-import { TypeAnimation } from "react-type-animation";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { FaWhatsapp } from "react-icons/fa";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { useLanguage } from "@/contexts/LanguageContext";
+import HeroParticles from "./HeroParticles";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(SplitText);
 
 export default function Hero() {
   const { t, language } = useLanguage();
-  const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
-  const imageContainerRef = useRef<HTMLDivElement>(null);
-  const avatarRef = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const split = new SplitText(titleRef.current, { type: "chars" });
+    const name = nameRef.current;
+    if (!name) return;
 
-      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-      tl.fromTo(
-        split.chars,
-        { y: 70, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.025, duration: 0.8 }
-      )
-        .fromTo(
-          ".hero-subtitle",
-          { opacity: 0, y: 20 },
-          { opacity: 1, y: 0, duration: 0.5 },
-          "-=0.4"
-        )
-        .fromTo(
-          ".hero-description",
-          { opacity: 0, y: 30 },
-          { opacity: 1, y: 0, stagger: 0.15, duration: 0.6 },
-          "-=0.2"
-        )
-        .fromTo(
-          ".hero-whatsapp-button",
-          { opacity: 0, scale: 0.8 },
-          { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.7)" },
-          "-=0.2"
-        )
-        .fromTo(
-          imageContainerRef.current,
-          { opacity: 0, scale: 0.85, x: 40 },
-          { opacity: 1, scale: 1, x: 0, duration: 0.8 },
-          "-=1"
-        );
+    if (reduceMotion) {
+      gsap.set(name, { opacity: 1 });
+      return;
+    }
 
-      // Flutuação contínua do avatar
-      gsap.to(avatarRef.current, {
-        y: -14,
-        duration: 2.4,
-        ease: "sine.inOut",
-        yoyo: true,
-        repeat: -1,
-      });
+    const split = new SplitText(name.querySelectorAll(".home-hero__line"), {
+      type: "chars",
+      charsClass: "home-hero__char",
+    });
 
-      // Parallax ao rolar: imagem desce mais devagar, texto esvanece
-      gsap.to(imageContainerRef.current, {
-        y: 100,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
+    gsap.set(name, { opacity: 1 });
+    const tween = gsap.fromTo(
+      split.chars,
+      { "--w": 50, opacity: 0 },
+      {
+        "--w": 112,
+        opacity: 1,
+        duration: 1.2,
+        ease: "elastic.out(1, 0.6)",
+        stagger: 0.05,
+      }
+    );
 
-      gsap.to(".hero-content", {
-        y: 60,
-        opacity: 0.25,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "60% top",
-          scrub: true,
-        },
-      });
-
-      return () => split.revert();
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, [language]);
+    return () => {
+      tween.kill();
+      split.revert();
+    };
+  }, []);
 
   return (
-    <section className="hero-section" ref={sectionRef}>
-      <div className="hero-container">
-        <div className="hero-content">
-          <h1 className="hero-title" ref={titleRef}>
-            {t("hero.greeting")}
-            <br />
-            <span style={{ color: "#9333ea" }}>{t("hero.name")}</span>
-          </h1>
-          <TypeAnimation
-            sequence={
-              language === "en"
-                ? [
-                    "Full Stack Developer",
-                    2000,
-                    "focused on Front-end",
-                    2000,
-                  ]
-                : [
-                    "Desenvolvedora Full Stack",
-                    2000,
-                    "com foco em Front-end",
-                    2000,
-                  ]
+    <section className="home-hero">
+      <HeroParticles />
+
+      <div className="home-hero__inner">
+        <h1 className="home-hero__name" ref={nameRef} aria-label="Bruna Verrone">
+          <span className="home-hero__line">Bruna</span>
+          <span className="home-hero__line">Verrone</span>
+        </h1>
+
+        <figure className="home-hero__photo">
+          <Image
+            src="/assets/pictures/BrunaVerrone.jpg"
+            alt={
+              language === "pt"
+                ? "Bruna Verrone sorrindo, sentada com o notebook no colo"
+                : "Bruna Verrone smiling, sitting with a laptop on her lap"
             }
-            wrapper="span"
-            className="hero-subtitle"
-            repeat={Infinity}
-            key={language} // força re-render quando muda idioma
+            width={760}
+            height={1140}
+            sizes="(max-width: 900px) 70vw, 30vw"
+            priority
           />
-          <p className="hero-description">{t("hero.description1")}</p>
-          <p className="hero-description">{t("hero.description2")}</p>
-          <div className="hero-actions">
+        </figure>
+
+        <div className="home-hero__intro">
+          <p className="home-hero__lead">{t("hero.lead")}</p>
+          <div className="home-hero__actions">
+            <a href="#projetos" className="btn btn--solid">
+              {t("hero.cta.projects")}
+            </a>
             <a
               href="https://wa.me/+5511941779929"
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-whatsapp-button"
+              className="btn"
             >
-              <FaWhatsapp className="hero-whatsapp-icon" size={20} />
+              <FaWhatsapp size={18} aria-hidden="true" />
               {t("hero.whatsapp")}
             </a>
           </div>
         </div>
-
-        <div className="hero-image-container" ref={imageContainerRef}>
-          <div className="hero-avatar" ref={avatarRef}>
-            <div className="hero-avatar-placeholder">
-              <Image
-                src="/assets/pictures/BrunaVerrone.jpg"
-                alt="Bruna Verrone"
-                width={400}
-                height={600}
-                className="hero-avatar-image"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div className="hero-tech-stack">
-        <TechStack />
       </div>
     </section>
   );

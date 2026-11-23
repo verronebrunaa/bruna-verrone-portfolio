@@ -1,11 +1,23 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Anybody, Newsreader } from "next/font/google";
 import "./globals.css";
-import ThreeJSBackground from "@/components/layout/Background";
+import "./home.css";
+import "./pages.css";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
-const inter = Inter({ subsets: ["latin"] });
+const display = Anybody({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const text = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-text",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Bruna Verrone | Front-end Developer",
@@ -18,13 +30,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
-      <body className={inter.className}>
+    <html
+      lang="pt-BR"
+      className={`${display.variable} ${text.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
         <LanguageProvider>
-          <ThreeJSBackground>
-            {children}
-            <SpeedInsights />
-          </ThreeJSBackground>
+          {children}
+          <SpeedInsights />
         </LanguageProvider>
       </body>
     </html>

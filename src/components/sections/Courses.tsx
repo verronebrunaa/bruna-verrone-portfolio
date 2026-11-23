@@ -1,62 +1,53 @@
 "use client";
 
 import { coursesData } from "@/data/translations";
-import { motion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
+
+function endMonth(period: string): number {
+  const end = period.split("-").pop()?.trim() ?? "";
+  const [first, second] = end.split("/");
+  return second
+    ? Number(second) * 12 + Number(first)
+    : Number(first) * 12 + 12;
+}
 
 export default function Course() {
   const { t, language } = useLanguage();
-  const courses = coursesData[language];
-  
-  return (
-    <section className="experience-section">
-      <div className="experience-container">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="publications-container"
-        >
-          <h2 className="section-title">{t('courses.title')}</h2>
+  const courses = [...coursesData[language]].sort(
+    (a, b) => endMonth(b.period) - endMonth(a.period)
+  );
 
-          <div className="publications-grid">
-            {courses.map((course, idx) => (
-              <motion.div
-                key={idx}
-                className="publication-card"
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.1 }}
-                whileHover={{ y: -5 }}
-              >
-                <div className="card-content">
-                  <h3>{course.name}</h3>
-                  <p className="course-school">
-                    {course.school}
-                  </p>
-                  <p className="course-period">
-                    {course.period}
-                  </p>
-                  <div className="card-links">
-                    {course.link.map((l, i) => (
-                      <motion.a
-                        key={i}
-                        href={l.src}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="card-link"
-                        whileHover={{ scale: 1.05 }}
-                      >
-                        {t('courses.certificate')}
-                      </motion.a>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+  return (
+    <section className="home-section">
+      <div className="home-section__inner">
+        <h1 className="home-heading">{t("courses.title")}</h1>
+
+        <ul className="rows">
+          {courses.map((course) => (
+            <li key={`${course.name}-${course.period}`} className="row">
+              <p className="row__when">{course.period}</p>
+
+              <div className="row__main">
+                <h2 className="row__title">{course.name}</h2>
+                <p className="row__meta">{course.school}</p>
+              </div>
+
+              <div className="row__links">
+                {course.link.map((link) => (
+                  <a
+                    key={link.src}
+                    href={link.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="row__link"
+                  >
+                    {t("courses.certificate")}
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

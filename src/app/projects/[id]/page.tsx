@@ -2,7 +2,6 @@ import { projectTranslations } from "@/data/translations";
 import { notFound } from "next/navigation";
 import ProjectClient from "@/components/sections/Project";
 import Header from "@/components/layout/Header";
-import { Project } from "@/types/project";
 import Footer from "@/components/layout/Footer";
 
 export const dynamicParams = true;
@@ -27,15 +26,10 @@ export default async function ProjectPage({
   }
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <>
       <Header />
-      <ProjectClient
-        project={{
-          ...(project as Project),
-          tags: [...((project as Project).tags ?? [])],
-        }}
-      />
+      <ProjectClient slug={project.slug} />
       <Footer />
-    </div>
+    </>
   );
 }
