@@ -1,3 +1,4 @@
+import { caseStudies } from "@/data/caseStudies";
 import { projectTranslations } from "@/data/translations";
 import { ProjectCategory } from "@/types/project";
 
@@ -26,9 +27,14 @@ const CATEGORY_ORDER: Record<ProjectCategory, number> = {
 };
 
 export function getProjects(language: "pt" | "en"): ProjectEntry[] {
-  const projects = projectTranslations[language] as unknown as ProjectEntry[];
+  const projects = (
+    projectTranslations[language] as unknown as ProjectEntry[]
+  ).map((project) => ({
+    ...project,
+    caseStudy: project.caseStudy ?? caseStudies[language][project.slug],
+  }));
 
-  return [...projects].sort(
+  return projects.sort(
     (a, b) =>
       CATEGORY_ORDER[a.category] - CATEGORY_ORDER[b.category] || b.id - a.id
   );
