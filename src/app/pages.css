@@ -484,38 +484,128 @@ main {
   background: var(--pink);
 }
 
-.job__photos {
-  display: flex;
-  gap: 0.75rem;
+/* Photo strip */
+
+.photo-strip {
+  --photo-height: 200px;
   margin-top: 1.75rem;
-  padding-bottom: 0.75rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--pink) transparent;
 }
 
-.job__photo {
+.photo-strip--about {
+  --photo-height: clamp(240px, 32vw, 380px);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.photo-strip__track {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.photo-strip__track::-webkit-scrollbar {
+  display: none;
+}
+
+.photo-strip__item {
   flex: 0 0 auto;
   margin: 0;
   scroll-snap-align: start;
 }
 
-.job__photo img {
+.photo-strip__item img {
   display: block;
   width: auto;
   max-width: none;
-  height: 200px;
+  height: var(--photo-height);
 }
 
-.job__photo figcaption {
+.photo-strip__item figcaption {
   width: 0;
   min-width: 100%;
   margin-top: 0.4rem;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-style: italic;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--ink-soft);
+}
+
+.photo-strip--marquee {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+
+.photo-strip--marquee .photo-strip__track {
+  display: block;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 6%,
+    #000 94%,
+    transparent
+  );
+}
+
+.photo-strip__rail {
+  display: flex;
+  width: max-content;
+  animation: photo-marquee var(--marquee-duration, 90s) linear infinite paused;
+}
+
+.photo-strip__rail[data-ready="true"] {
+  animation-play-state: running;
+}
+
+.photo-strip__track:hover .photo-strip__rail {
+  animation-play-state: paused;
+}
+
+.photo-strip__list {
+  display: flex;
+  gap: 0.75rem;
+  padding-right: 0.75rem;
+}
+
+@keyframes photo-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.photo-strip__controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.photo-strip__controls button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--indigo);
+  background: transparent;
+  color: var(--indigo);
+  cursor: pointer;
+  transition: background-color 0.18s;
+}
+
+.photo-strip__controls button:hover:not(:disabled) {
+  background: var(--pink);
+}
+
+.photo-strip__controls button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 @media (max-width: 900px) {
