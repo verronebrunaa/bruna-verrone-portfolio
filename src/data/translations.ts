@@ -456,6 +456,15 @@ export const projectTranslations = {
       images: ["/assets/pictures/Projects/Odd-NewWebsite-Home.webp"],
       tags: ["Front-End", "Landing Page", "Bilíngue"],
     },
+    {
+      id: 19,
+      slug: "convite-aniversario",
+      title: "Convite de Aniversário - Confirmação de Presença",
+      description: "Site em formato de stories que criei para o meu aniversário. Os convidados veem a contagem regressiva, as dicas de presente e os detalhes do dia e do local, e confirmam presença informando quantas pessoas vão e deixando um recado.",
+      category: "personal",
+      images: ["/assets/pictures/Projects/Aniver-Bru.webp"],
+      tags: ["RSVP", "Evento", "Stories"],
+    },
   ],
   en: [
     {
@@ -688,6 +697,15 @@ export const projectTranslations = {
       category: "professional",
       images: ["/assets/pictures/Projects/Odd-NewWebsite-Home.webp"],
       tags: ["Front-End", "Landing Page", "Bilingual"],
+    },
+    {
+      id: 19,
+      slug: "convite-aniversario",
+      title: "Birthday Invitation - RSVP Site",
+      description: "A stories-style site I built for my birthday. Guests see the countdown, the gift tips and the details of the day and venue, and confirm attendance by saying how many people are coming and leaving a note.",
+      category: "personal",
+      images: ["/assets/pictures/Projects/Aniver-Bru.webp"],
+      tags: ["RSVP", "Event", "Stories"],
     },
   ],
 } as const;
