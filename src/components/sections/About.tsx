@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import PhotoStrip from "@/components/ui/PhotoStrip";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { aboutTranslations } from "@/data/translations";
 
@@ -40,26 +40,16 @@ export default function About() {
             </p>
           ))}
         </div>
-      </div>
 
-      <div
-        className="strip"
-        role="region"
-        aria-label={language === "pt" ? "Fotos" : "Photos"}
-        tabIndex={0}
-      >
-        {about.images.map((image) => (
-          <figure key={image.src} className="strip__item">
-            <Image
-              src={image.src}
-              alt=""
-              width={0}
-              height={0}
-              sizes="(max-width: 700px) 80vw, 480px"
-            />
-            <figcaption>{image.alt}</figcaption>
-          </figure>
-        ))}
+        <PhotoStrip
+          variant="about"
+          autoplay
+          label={language === "pt" ? "Fotos" : "Photos"}
+          photos={about.images.map((image) => ({
+            src: image.src,
+            caption: image.alt,
+          }))}
+        />
       </div>
     </section>
   );

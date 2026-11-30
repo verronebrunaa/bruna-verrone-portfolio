@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import PhotoStrip from "@/components/ui/PhotoStrip";
 import { useLanguage } from "@/contexts/LanguageContext";
 import {
   experienceTranslations,
@@ -74,20 +74,14 @@ export default function Experience() {
                   )}
 
                   {exp.images && exp.images.length > 0 && (
-                    <div className="job__photos" tabIndex={0}>
-                      {exp.images.map((image) => (
-                        <figure key={image.src} className="job__photo">
-                          <Image
-                            src={image.src}
-                            alt=""
-                            width={0}
-                            height={0}
-                            sizes="(max-width: 700px) 70vw, 360px"
-                          />
-                          <figcaption>{image.alt}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
+                    <PhotoStrip
+                      variant="job"
+                      label={exp.company}
+                      photos={exp.images.map((image) => ({
+                        src: image.src,
+                        caption: image.alt,
+                      }))}
+                    />
                   )}
                 </div>
               </li>
