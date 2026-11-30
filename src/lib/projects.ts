@@ -12,6 +12,7 @@ export interface ProjectEntry {
   gitHubLink?: string;
   extraLinks?: readonly { url: string; label: string }[];
   images?: readonly string[];
+  video?: { src: string; poster: string; caption: string };
   tags?: readonly string[];
   caseStudy?: {
     role: string;

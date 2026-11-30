@@ -340,6 +340,24 @@ main {
   aspect-ratio: 16 / 9;
 }
 
+.loop-video {
+  margin: 0;
+}
+
+.loop-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #161616;
+}
+
+.loop-video figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
 .project-nav {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

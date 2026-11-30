@@ -454,7 +454,16 @@ export const projectTranslations = {
       description: "Novo site da Odd Data & Design Studio, construído em torno da proposta \"Put your data to work\": dados, design e IA aplicados ao negócio do cliente. O site reúne os clientes atendidos, as formas de contratar, os cases, um briefing de projeto e a apresentação de quem está por trás do estúdio, em português e inglês.",
       liveLink: "https://odd.studio/",
       category: "professional",
-      images: ["/assets/pictures/Projects/Odd-NewWebsite-Home.webp"],
+      images: [
+        "/assets/pictures/Projects/Odd-NewWebsite-Home.webp",
+        "/assets/pictures/Projects/Odd-NewWebsite-Work.webp",
+        "/assets/pictures/Projects/Odd-NewWebsite-Beauty.webp",
+      ],
+      video: {
+        src: "/assets/videos/Odd-WhoDoesWhat.mp4",
+        poster: "/assets/pictures/Projects/Odd-NewWebsite-WhoDoesWhat-Poster.webp",
+        caption: "Animação da seção \"Who does what\": as camadas se destacam conforme a página rola.",
+      },
       tags: ["Front-End", "Landing Page", "Svelte", "Bilíngue"],
     },
     {
@@ -697,7 +706,16 @@ export const projectTranslations = {
       description: "New website for Odd Data & Design Studio, built around the \"Put your data to work\" proposal: data, design and AI applied to the client's business. The site brings together the clients served, the ways to hire, the cases, a project brief and an introduction to the person behind the studio, in Portuguese and English.",
       liveLink: "https://odd.studio/",
       category: "professional",
-      images: ["/assets/pictures/Projects/Odd-NewWebsite-Home.webp"],
+      images: [
+        "/assets/pictures/Projects/Odd-NewWebsite-Home.webp",
+        "/assets/pictures/Projects/Odd-NewWebsite-Work.webp",
+        "/assets/pictures/Projects/Odd-NewWebsite-Beauty.webp",
+      ],
+      video: {
+        src: "/assets/videos/Odd-WhoDoesWhat.mp4",
+        poster: "/assets/pictures/Projects/Odd-NewWebsite-WhoDoesWhat-Poster.webp",
+        caption: "\"Who does what\" section animation: the layers light up as the page scrolls.",
+      },
       tags: ["Front-End", "Landing Page", "Svelte", "Bilingual"],
     },
     {

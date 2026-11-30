@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaBolt, FaFlagCheckered, FaUserAstronaut } from "react-icons/fa";
+import LoopVideo from "@/components/ui/LoopVideo";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getProjects } from "@/lib/projects";
 
@@ -132,8 +133,9 @@ export default function ProjectClient({
             </div>
           </div>
 
-          {images.length > 1 && (
+          {(images.length > 1 || translated.video) && (
             <div className="shots">
+              {translated.video && <LoopVideo {...translated.video} />}
               {images.slice(1).map((src) => (
                 <div key={src} className="shots__item">
                   <Image
